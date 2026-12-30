@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compress PDF — Vijay PDF</title>
+  <meta name="description" content="Reduce PDF file size while keeping pages clear and readable." />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/tool.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="../index.html" class="brand" aria-label="Vijay PDF Home">
+        <img src="../assets/logo.png" alt="Vijay PDF" class="brand-logo" />
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li class="menu-label">TOOLS</li>
+        <li><a href="merge-pdf.html">Merge</a></li>
+        <li><a href="split-pdf.html">Split</a></li>
+        <li><a href="img-to-pdf.html">IMG to PDF</a></li>
+        <li><a href="pdf-to-img.html">PDF to IMG</a></li>
+        <li class="mobile-auth">
+          <button type="button" class="mobile-auth-btn" data-auth-open="login">Login</button>
+          <button type="button" class="mobile-auth-btn primary" data-auth-open="signup">Sign up</button>
+        </li>
+      </ul>
+
+      <div class="nav-auth">
+        <button type="button" class="btn-login" data-auth-open="login">Login</button>
+        <button type="button" class="btn-signup" data-auth-open="signup">Sign up</button>
+      </div>
+
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Open Menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+
+  <main class="tool-page">
+    <div class="container">
+      <div class="tool-header">
+        <a href="../index.html" class="back-link">&larr; All Tools</a>
+        <span class="tool-badge">Edit</span>
+        <h1>Compress PDF</h1>
+        <p>Select a PDF file and choose a compression level or target KB size to reduce file size for easier sharing.</p>
+      </div>
+
+      <section class="workspace-card">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Select or drop a PDF file">
+          <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden />
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 14h16M4 10h16M12 3v7M8 6l4 4 4-4M12 21v-7M8 18l4-4 4 4"/>
+            </svg>
+          </div>
+          <h2>Drop a PDF file here or click to browse</h2>
+          <p>Supports standard PDF documents. Compare size before saving.</p>
+          <button type="button" class="btn-primary" id="selectFileBtn">Choose PDF File</button>
+        </div>
+
+        <div class="file-toolbar" id="fileInfoBar" hidden>
+          <div class="file-count" id="fileMetaText">No file selected</div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn-secondary sm" id="replaceFileBtn">Change File</button>
+            <button type="button" class="btn-ghost sm" id="clearFileBtn">Remove</button>
+          </div>
+        </div>
+
+        <div class="options-row compress-options" id="optionsRow" hidden>
+          <div class="option-field">
+            <label for="compressionLevel">Compression Level</label>
+            <select id="compressionLevel">
+              <option value="light">Light (Higher Clarity)</option>
+              <option value="medium" selected>Recommended (Balanced)</option>
+              <option value="high">High (Smallest Size)</option>
+              <option value="target">Target Size (KB)</option>
+            </select>
+          </div>
+
+          <div class="option-field" id="targetKbField" hidden>
+            <label for="targetKb">Target Size (KB)</label>
+            <input type="number" id="targetKb" min="20" max="50000" step="10" placeholder="e.g. 500" />
+          </div>
+
+          <div class="option-field">
+            <label for="outputName">Output File Name</label>
+            <input type="text" id="outputName" value="compressed-document" placeholder="compressed-document" />
+          </div>
+
+          <button type="button" class="btn-primary merge-btn" id="compressBtn">Compress PDF</button>
+        </div>
+
+        <div class="size-summary" id="sizeSummary" hidden>
+          <div>
+            <span>Original Size</span>
+            <strong id="originalSizeText">-</strong>
+          </div>
+          <div>
+            <span>Compressed Size</span>
+            <strong id="compressedSizeText">-</strong>
+          </div>
+          <div>
+            <span>Savings</span>
+            <strong id="savingsText">-</strong>
+          </div>
+        </div>
+
+        <p class="status-msg" id="statusMsg" hidden role="status"></p>
+      </section>
+
+      <section class="tool-notes">
+        <div class="note-box">
+          <h3>Scanned &amp; Heavy PDFs</h3>
+          <p>Best results appear on image-heavy PDFs, notes, and scanned assignments.</p>
+        </div>
+        <div class="note-box">
+          <h3>Target KB Guidance</h3>
+          <p>The tool adjusts quality step-by-step toward your target KB, though very low limits can reduce text sharpness.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="../assets/logo.png" alt="Vijay PDF" class="footer-logo" />
+          <p>Fast, clean, and reliable PDF utilities built for everyday document workflows.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Popular Tools</h4>
+          <a href="merge-pdf.html">Merge PDF</a>
+          <a href="split-pdf.html">Split PDF</a>
+          <a href="img-to-pdf.html">IMG to PDF</a>
+          <a href="pdf-to-img.html">PDF to IMG</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <a href="../index.html#tools">Organize</a>
+          <a href="../index.html#tools">Convert</a>
+          <a href="../index.html#tools">Edit</a>
+          <a href="../index.html#tools">Security</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Account</h4>
+          <button type="button" class="footer-btn" data-auth-open="login">Login</button>
+          <button type="button" class="footer-btn" data-auth-open="signup">Create Account</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Vijay PDF. All rights reserved.</p>
+        <span>Designed for speed and clarity</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="auth-modal" id="authModal" hidden aria-hidden="true">
+    <div class="auth-backdrop" id="authBackdrop"></div>
+    <div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button type="button" class="auth-close" id="authClose" aria-label="Close modal">&times;</button>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">LOGIN</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup">SIGN UP</button>
+      </div>
+
+      <h2 id="authTitle">Login to Vijay PDF</h2>
+      <p class="auth-sub" id="authSub">Enter your email address and password to continue.</p>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="field-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+
+        <div class="field-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter password" autocomplete="current-password" />
+        </div>
+
+        <button type="submit" class="auth-submit">Login</button>
+        <p class="auth-note" id="loginMessage" hidden role="status"></p>
+      </form>
+
+      <form id="signupForm" class="auth-form" hidden novalidate>
+        <div class="field-group">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" required placeholder="Enter your full name" autocomplete="name" />
+        </div>
+
+        <div class="field-group">
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+
+        <div class="field-group">
+          <label for="signupPassword">Create Password</label>
+          <input type="password" id="signupPassword" required placeholder="Create a strong password" autocomplete="new-password" />
+        </div>
+
+        <div class="field-group">
+          <label for="signupConfirmPassword">Confirm Password</label>
+          <input type="password" id="signupConfirmPassword" required placeholder="Re-enter password" autocomplete="new-password" />
+        </div>
+
+        <button type="submit" class="auth-submit">Sign up</button>
+        <p class="auth-note" id="signupMessage" hidden role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/compress-pdf.js"></script>
+</body>
+</html>

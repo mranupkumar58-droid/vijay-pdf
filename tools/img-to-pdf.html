@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMG to PDF — Vijay PDF</title>
+  <meta name="description" content="Convert JPG, PNG, and WebP images into a single clean PDF document." />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/tool.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="../index.html" class="brand" aria-label="Vijay PDF Home">
+        <img src="../assets/logo.png" alt="Vijay PDF" class="brand-logo" />
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li class="menu-label">TOOLS</li>
+        <li><a href="merge-pdf.html">Merge</a></li>
+        <li><a href="split-pdf.html">Split</a></li>
+        <li><a href="img-to-pdf.html" class="active">IMG to PDF</a></li>
+        <li><a href="pdf-to-img.html">PDF to IMG</a></li>
+        <li class="mobile-auth">
+          <button type="button" class="mobile-auth-btn" data-auth-open="login">Login</button>
+          <button type="button" class="mobile-auth-btn primary" data-auth-open="signup">Sign up</button>
+        </li>
+      </ul>
+
+      <div class="nav-auth">
+        <button type="button" class="btn-login" data-auth-open="login">Login</button>
+        <button type="button" class="btn-signup" data-auth-open="signup">Sign up</button>
+      </div>
+
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Open Menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+
+  <main class="tool-page">
+    <div class="container">
+      <div class="tool-header">
+        <a href="../index.html" class="back-link">&larr; All Tools</a>
+        <span class="tool-badge">Convert</span>
+        <h1>IMG to PDF</h1>
+        <p>Select JPG, PNG, or WebP images, arrange their order, and convert them into one PDF document.</p>
+      </div>
+
+      <section class="workspace-card">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Select or drop images">
+          <input type="file" id="imgInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden />
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="m21 15-5-5L5 21"/>
+            </svg>
+          </div>
+          <h2>Drop images here or click to browse</h2>
+          <p>Supports JPG, PNG, and WebP. Reorder images before creating your PDF.</p>
+          <button type="button" class="btn-primary" id="selectFilesBtn">Choose Images</button>
+        </div>
+
+        <div class="file-toolbar" id="fileToolbar" hidden>
+          <div class="file-count" id="fileCount">0 images selected</div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn-secondary sm" id="addMoreBtn">Add More</button>
+            <button type="button" class="btn-ghost sm" id="clearFilesBtn">Clear All</button>
+          </div>
+        </div>
+
+        <ul class="file-list" id="fileList" aria-label="Selected images"></ul>
+
+        <div class="options-row img-options" id="optionsRow" hidden>
+          <div class="option-field">
+            <label for="pageSize">Page Size</label>
+            <select id="pageSize">
+              <option value="auto" selected>Auto (Match Image)</option>
+              <option value="a4">A4 (Portrait)</option>
+              <option value="letter">Letter (Portrait)</option>
+            </select>
+          </div>
+
+          <div class="option-field">
+            <label for="outputName">Output File Name</label>
+            <input type="text" id="outputName" value="images-to-pdf" placeholder="images-to-pdf" />
+          </div>
+
+          <button type="button" class="btn-primary merge-btn" id="convertBtn">Create PDF</button>
+        </div>
+
+        <p class="status-msg" id="statusMsg" hidden role="status"></p>
+      </section>
+
+      <section class="tool-notes">
+        <div class="note-box">
+          <h3>Exact Page Order</h3>
+          <p>Move photos up or down before exporting so notes, receipts, or pages stay in sequence.</p>
+        </div>
+        <div class="note-box">
+          <h3>Clean Fit</h3>
+          <p>Choose <strong>Auto</strong> to keep original proportions or <strong>A4 / Letter</strong> for standard printing.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="../assets/logo.png" alt="Vijay PDF" class="footer-logo" />
+          <p>Fast, clean, and reliable PDF utilities built for everyday document workflows.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Popular Tools</h4>
+          <a href="merge-pdf.html">Merge PDF</a>
+          <a href="split-pdf.html">Split PDF</a>
+          <a href="img-to-pdf.html">IMG to PDF</a>
+          <a href="pdf-to-img.html">PDF to IMG</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <a href="../index.html#tools">Organize</a>
+          <a href="../index.html#tools">Convert</a>
+          <a href="../index.html#tools">Edit</a>
+          <a href="../index.html#tools">Security</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Account</h4>
+          <button type="button" class="footer-btn" data-auth-open="login">Login</button>
+          <button type="button" class="footer-btn" data-auth-open="signup">Create Account</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Vijay PDF. All rights reserved.</p>
+        <span>Designed for speed and clarity</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="auth-modal" id="authModal" hidden aria-hidden="true">
+    <div class="auth-backdrop" id="authBackdrop"></div>
+    <div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button type="button" class="auth-close" id="authClose" aria-label="Close modal">&times;</button>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">LOGIN</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup">SIGN UP</button>
+      </div>
+
+      <h2 id="authTitle">Login to Vijay PDF</h2>
+      <p class="auth-sub" id="authSub">Enter your email address and password to continue.</p>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="field-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+
+        <div class="field-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter password" autocomplete="current-password" />
+        </div>
+
+        <button type="submit" class="auth-submit">Login</button>
+        <p class="auth-note" id="loginMessage" hidden role="status"></p>
+      </form>
+
+      <form id="signupForm" class="auth-form" hidden novalidate>
+        <div class="field-group">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" required placeholder="Enter your full name" autocomplete="name" />
+        </div>
+
+        <div class="field-group">
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+
+        <div class="field-group">
+          <label for="signupPassword">Create Password</label>
+          <input type="password" id="signupPassword" required placeholder="Create a strong password" autocomplete="new-password" />
+        </div>
+
+        <div class="field-group">
+          <label for="signupConfirmPassword">Confirm Password</label>
+          <input type="password" id="signupConfirmPassword" required placeholder="Re-enter password" autocomplete="new-password" />
+        </div>
+
+        <button type="submit" class="auth-submit">Sign up</button>
+        <p class="auth-note" id="signupMessage" hidden role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/img-to-pdf.js"></script>
+</body>
+</html>

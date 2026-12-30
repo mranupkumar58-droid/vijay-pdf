@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Split PDF — Vijay PDF</title>
+  <meta name="description" content="Extract specific pages or split a PDF into separate documents." />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/tool.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="../index.html" class="brand" aria-label="Vijay PDF Home">
+        <img src="../assets/logo.png" alt="Vijay PDF" class="brand-logo" />
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li class="menu-label">TOOLS</li>
+        <li><a href="merge-pdf.html">Merge</a></li>
+        <li><a href="split-pdf.html" class="active">Split</a></li>
+        <li><a href="img-to-pdf.html">IMG to PDF</a></li>
+        <li><a href="pdf-to-img.html">PDF to IMG</a></li>
+        <li class="mobile-auth">
+          <button type="button" class="mobile-auth-btn" data-auth-open="login">Login</button>
+          <button type="button" class="mobile-auth-btn primary" data-auth-open="signup">Sign up</button>
+        </li>
+      </ul>
+
+      <div class="nav-auth">
+        <button type="button" class="btn-login" data-auth-open="login">Login</button>
+        <button type="button" class="btn-signup" data-auth-open="signup">Sign up</button>
+      </div>
+
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Open Menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+
+  <main class="tool-page">
+    <div class="container">
+      <div class="tool-header">
+        <a href="../index.html" class="back-link">&larr; All Tools</a>
+        <span class="tool-badge">Organize</span>
+        <h1>Split PDF</h1>
+        <p>Select a PDF file, choose page ranges to extract, or download every page as a separate PDF.</p>
+      </div>
+
+      <section class="workspace-card">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Select or drop a PDF file">
+          <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden />
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 16V4m0 0-4 4m4-4 4 4"/>
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+          </div>
+          <h2>Drop a PDF file here or click to browse</h2>
+          <p>View total pages and extract selected ranges or individual pages.</p>
+          <button type="button" class="btn-primary" id="selectFileBtn">Choose PDF File</button>
+        </div>
+
+        <div class="file-toolbar" id="fileInfoBar" hidden>
+          <div class="file-count" id="fileMetaText">No file selected</div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn-secondary sm" id="replaceFileBtn">Change File</button>
+            <button type="button" class="btn-ghost sm" id="clearFileBtn">Remove</button>
+          </div>
+        </div>
+
+        <div class="split-controls" id="splitControls" hidden>
+          <div class="mode-group">
+            <label class="mode-option">
+              <input type="radio" name="splitMode" value="range" checked />
+              <span>Extract Range (1 PDF)</span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="splitMode" value="each" />
+              <span>Split All Pages (Separate PDFs)</span>
+            </label>
+          </div>
+
+          <div class="options-row">
+            <div class="option-field" id="rangeField">
+              <label for="pageRanges">Page Numbers / Ranges</label>
+              <input type="text" id="pageRanges" placeholder="e.g. 1-3, 5, 8-10" />
+            </div>
+
+            <div class="option-field">
+              <label for="outputPrefix">Output File Name</label>
+              <input type="text" id="outputPrefix" value="split-document" placeholder="split-document" />
+            </div>
+
+            <button type="button" class="btn-primary merge-btn" id="splitBtn">Split PDF</button>
+          </div>
+        </div>
+
+        <p class="status-msg" id="statusMsg" hidden role="status"></p>
+      </section>
+
+      <section class="tool-notes">
+        <div class="note-box">
+          <h3>Flexible Ranges</h3>
+          <p>Combine single pages and ranges with commas, such as <code>1-2, 4, 6-8</code>.</p>
+        </div>
+        <div class="note-box">
+          <h3>Batch Page Export</h3>
+          <p>Switch to <strong>Split All Pages</strong> to download every page as its own PDF file.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="../assets/logo.png" alt="Vijay PDF" class="footer-logo" />
+          <p>Fast, clean, and reliable PDF utilities built for everyday document workflows.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Popular Tools</h4>
+          <a href="merge-pdf.html">Merge PDF</a>
+          <a href="split-pdf.html">Split PDF</a>
+          <a href="img-to-pdf.html">IMG to PDF</a>
+          <a href="pdf-to-img.html">PDF to IMG</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <a href="../index.html#tools">Organize</a>
+          <a href="../index.html#tools">Convert</a>
+          <a href="../index.html#tools">Edit</a>
+          <a href="../index.html#tools">Security</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Account</h4>
+          <button type="button" class="footer-btn" data-auth-open="login">Login</button>
+          <button type="button" class="footer-btn" data-auth-open="signup">Create Account</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Vijay PDF. All rights reserved.</p>
+        <span>Designed for speed and clarity</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="auth-modal" id="authModal" hidden aria-hidden="true">
+    <div class="auth-backdrop" id="authBackdrop"></div>
+    <div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button type="button" class="auth-close" id="authClose" aria-label="Close modal">&times;</button>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">LOGIN</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup">SIGN UP</button>
+      </div>
+
+      <h2 id="authTitle">Login to Vijay PDF</h2>
+      <p class="auth-sub" id="authSub">Enter your email address and password to continue.</p>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="field-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+
+        <div class="field-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter password" autocomplete="current-password" />
+        </div>
+
+        <button type="submit" class="auth-submit">Login</button>
+        <p class="auth-note" id="loginMessage" hidden role="status"></p>
+      </form>
+
+      <form id="signupForm" class="auth-form" hidden novalidate>
+        <div class="field-group">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" required placeholder="Enter your full name" autocomplete="name" />
+        </div>
+
+        <div class="field-group">
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+
+        <div class="field-group">
+          <label for="signupPassword">Create Password</label>
+          <input type="password" id="signupPassword" required placeholder="Create a strong password" autocomplete="new-password" />
+        </div>
+
+        <div class="field-group">
+          <label for="signupConfirmPassword">Confirm Password</label>
+          <input type="password" id="signupConfirmPassword" required placeholder="Re-enter password" autocomplete="new-password" />
+        </div>
+
+        <button type="submit" class="auth-submit">Sign up</button>
+        <p class="auth-note" id="signupMessage" hidden role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/split-pdf.js"></script>
+</body>
+</html>
